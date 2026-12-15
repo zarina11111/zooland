@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZooLand — Uy hayvonlaringiz uchun eng sifatli ozuqalar, o'yinchoqlar, yumshoq mebellar va gigiyena vositalari onlayn do'koni.">
+    <title>ZooLand | Uy hayvonlari uchun mehr va sifat markazi</title>
+    
+    <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span><i class="fa-solid fa-truck-fast"></i> 300 000 so'mdan yuqori xaridlarga Toshkent bo'ylab BEPUL yetkazib berish!</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="tel:+998712005500"><i class="fa-solid fa-phone"></i> +998 (71) 200-55-00</a>
+                <span class="divider">|</span>
+                <a href="about.html#branches"><i class="fa-solid fa-location-dot"></i> Do'konlarimiz</a>
+                <span class="divider">|</span>
+                <span class="work-hours"><i class="fa-regular fa-clock"></i> 09:00 - 22:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header & Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-inner">
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Zoo<span>Land</span></span>
+                    <span class="brand-tagline">Baxtli dumchalar do'koni</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <form id="headerSearchForm" class="search-form">
+                    <select id="searchCategorySelect" aria-label="Kategoriya tanlash">
+                        <option value="all">Barchasi</option>
+                        <option value="food">Ozuqalar (Korm)</option>
+                        <option value="toys">O'yinchoqlar</option>
+                        <option value="furniture">Mebel va yotoqlar</option>
+                        <option value="hygiene">Gigiyena va parvarish</option>
+                    </select>
+                    <input type="text" id="headerSearchInput" placeholder="Masalan: Royal Canin, mushuk uyi, koptok..." autocomplete="off">
+                    <button type="submit" class="search-btn" aria-label="Qidirish">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="action-btn wishlist-trigger" id="openWishlistBtn" title="Sevimlilar">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                    <span class="action-label">Sevimli</span>
+                </button>
+                
+                <button class="action-btn cart-trigger" id="openCartBtn" title="Savatcha">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                    <div class="cart-price-wrap">
+                        <span class="action-label">Savatcha</span>
+                        <span class="header-cart-total" id="headerCartTotal">0 so'm</span>
+                    </div>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="main-nav" id="mainNav">
+            <div class="container nav-inner">
+                <div class="catalog-dropdown">
+                    <button class="catalog-btn" id="catalogDropdownBtn">
+                        <i class="fa-solid fa-shapes"></i>
+                        <span>Mahsulotlar katalogi</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+                    <ul class="catalog-menu" id="catalogMenu">
+                        <li><a href="items.html?pet=dog"><i class="fa-solid fa-dog"></i> Itlar uchun mahsulotlar</a></li>
+                        <li><a href="items.html?pet=cat"><i class="fa-solid fa-cat"></i> Mushuklar uchun mahsulotlar</a></li>
+                        <li><a href="items.html?category=food"><i class="fa-solid fa-bowl-food"></i> Premium korm va shirinliklar</a></li>
+                        <li><a href="items.html?category=toys"><i class="fa-solid fa-baseball"></i> Interaktiv o'yinchoqlar</a></li>
+                        <li><a href="items.html?category=furniture"><i class="fa-solid fa-couch"></i> Yumshoq yotoq va tirnoqcharxlar</a></li>
+                        <li><a href="items.html?category=hygiene"><i class="fa-solid fa-pump-soap"></i> Gigiyena va shampunlar</a></li>
+                        <li><a href="items.html?pet=bird"><i class="fa-solid fa-dove"></i> Qushlar va kemiruvchilar</a></li>
+                    </ul>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Bosh sahifa</a></li>
+                    <li><a href="items.html">Barcha mahsulotlar</a></li>
+                    <li><a href="items.html?filter=sale" class="sale-link"><i class="fa-solid fa-fire"></i> Chegirmalar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="about.html#vet-consult">Veterinar maslahati</a></li>
+                    <li><a href="about.html#contact">Aloqa</a></li>
+                </ul>
+
+                <div class="nav-promo-tag">
+                    <span class="pulse-dot"></span>
+                    <span>Yangi mijozlarga <strong>ZOO15</strong> promokodi (-15%)</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Banner Section -->
+        <section class="hero-section">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-pill">
+                        <i class="fa-solid fa-award"></i> 100% Original va sertifikatlangan mahsulotlar
+                    </div>
+                    <h1 class="hero-title">
+                        To'rt oyoqli do'stingizga <span class="highlight-orange">baxt</span> va <span class="highlight-teal">sog'liq</span> ulashing!
+                    </h1>
+                    <p class="hero-subtitle">
+                        ZooLand — bu tabiiy premium kormlar, mustahkam o'yinchoqlar, qulay yumshoq mebellar va xavfsiz gigiyena vositalari jamlangan zamonaviy zoo-market.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="items.html" class="btn btn-primary btn-lg">
+                            <span>Katalogni ko'rish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="items.html?filter=sale" class="btn btn-secondary btn-lg">
+                            <i class="fa-solid fa-tag"></i>
+                            <span>Aksiyadagi tovarlar</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <strong>4,500+</strong>
+                            <span>Turdagi mahsulot</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <strong>18,000+</strong>
+                            <span>Mamnun mijozlar</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <strong>45 daq</strong>
+                            <span>Tezkor yetkazish</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85" alt="Baxtli kuchukcha va mushukcha o'yinchoqlar bilan">
+                        <div class="floating-badge badge-top">
+                            <div class="f-icon bg-orange"><i class="fa-solid fa-bone"></i></div>
+                            <div>
+                                <strong>Tabiiy tarkib</strong>
+                                <span>GMO va bo'yoqlarsiz</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-bottom">
+                            <div class="f-icon bg-teal"><i class="fa-solid fa-shield-heart"></i></div>
+                            <div>
+                                <strong>Veterinarlar tavsiyasi</strong>
+                                <span>Sifat kafolatlangan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop by Pet Type Section -->
+        <section class="pet-categories section-padding">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">Kim uchun izlayapsiz?</span>
+                    <h2 class="section-title">Uy hayvoningizni tanlang</h2>
+                    <p class="section-desc">Har bir jonivor turi uchun maxsus tanlangan ozuqa, o'yinchoq va parvarish to'plamlari</p>
+                </div>
+
+                <div class="pet-cards-grid">
+                    <a href="items.html?pet=dog" class="pet-card card-dog">
+                        <div class="pet-card-img">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=500&q=80" alt="Itlar uchun mahsulotlar">
+                        </div>
+                        <div class="pet-card-info">
+                            <h3>Itlar uchun</h3>
+                            <p>1 640 ta mahsulot</p>
+                            <span class="pet-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="items.html?pet=cat" class="pet-card card-cat">
+                        <div class="pet-card-img">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" alt="Mushuklar uchun mahsulotlar">
+                        </div>
+                        <div class="pet-card-info">
+                            <h3>Mushuklar uchun</h3>
+                            <p>1 890 ta mahsulot</p>
+                            <span class="pet-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="items.html?pet=bird" class="pet-card card-bird">
+                        <div class="pet-card-img">
+                            <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=500&q=80" alt="Qushlar uchun mahsulotlar">
+                        </div>
+                        <div class="pet-card-info">
+                            <h3>Qushlar uchun</h3>
+                            <p>420 ta mahsulot</p>
+                            <span class="pet-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="items.html?pet=rodent" class="pet-card card-rodent">
+                        <div class="pet-card-img">
+                            <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=500&q=80" alt="Kemiruvchilar uchun mahsulotlar">
+                        </div>
+                        <div class="pet-card-info">
+                            <h3>Kemiruvchilar</h3>
+                            <p>310 ta mahsulot</p>
+                            <span class="pet-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+
+                    <a href="items.html?pet=fish" class="pet-card card-fish">
+                        <div class="pet-card-img">
+                            <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=500&q=80" alt="Akvarium baliqlari uchun">
+                        </div>
+                        <div class="pet-card-info">
+                            <h3>Baliqlar uchun</h3>
+                            <p>280 ta mahsulot</p>
+                            <span class="pet-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Product Categories Grid -->
+        <section class="department-section section-padding bg-soft">
+            <div class="container">
+                <div class="section-header flex-between">
+                    <div>
+                        <span class="section-tag">Asosiy yo'nalishlar</span>
+                        <h2 class="section-title">Ommabop bo'limlar</h2>
+                    </div>
+                    <a href="items.html" class="btn btn-outline">Barcha bo'limlar <i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- Category 1: Food -->
+                    <div class="dept-card">
+                        <div class="dept-content">
+                            <span class="dept-badge badge-green">Sog'lom ovqatlanish</span>
+                            <h3>Premium Korm va Shirinliklar</h3>
+                            <p>Quruq va nam ozuqalar, vitaminli tish tozalovchi suyakchalar.</p>
+                            <a href="items.html?category=food" class="dept-link">Tanlash <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="dept-img">
+                            <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=500&q=80" alt="Uy hayvonlari uchun quruq korm">
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Toys -->
+                    <div class="dept-card">
+                        <div class="dept-content">
+                            <span class="dept-badge badge-orange">Faol o'yinlar</span>
+                            <h3>O'yinchoqlar va Aksessuarlar</h3>
+                            <p>Chiyildoq koptoklar, arqonlar, sichqonchalar va aqlli boshqotirmalar.</p>
+                            <a href="items.html?category=toys" class="dept-link">Tanlash <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="dept-img">
+                            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=500&q=80" alt="It va mushuk o'yinchoqlari">
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Furniture -->
+                    <div class="dept-card">
+                        <div class="dept-content">
+                            <span class="dept-badge badge-teal">Shirin uyqu</span>
+                            <h3>Mebel, Yotoq va Uychalar</h3>
+                            <p>Ortopedik yumshoq yotoqlar, ko'p qavatli tirnoqcharx komplekslar.</p>
+                            <a href="items.html?category=furniture" class="dept-link">Tanlash <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="dept-img">
+                            <img src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=500&q=80" alt="Mushuklar uchun yumshoq yotoq va mebel">
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Hygiene -->
+                    <div class="dept-card">
+                        <div class="dept-content">
+                            <span class="dept-badge badge-purple">Tozalik va parvarish</span>
+                            <h3>Gigiyena va Shampunlar</h3>
+                            <p>Gipoallergen shampunlar, jun taroqlar, lotoklar va nam salfetkalar.</p>
+                            <a href="items.html?category=hygiene" class="dept-link">Tanlash <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="dept-img">
+                            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Uy hayvonlarini cho'miltirish va gigiyena">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured & Bestseller Products Section -->
+        <section class="featured-products section-padding">
+            <div class="container">
+                <div class="section-header flex-between wrap-mobile">
+                    <div>
+                        <span class="section-tag">Xaridorlar tanlovi</span>
+                        <h2 class="section-title">Eng ko'p sotilayotgan mahsulotlar</h2>
+                    </div>
+                    
+                    <!-- Filter Tabs -->
+                    <div class="product-tabs" id="homeProductTabs">
+                        <button class="tab-btn active" data-filter="all">Barchasi</button>
+                        <button class="tab-btn" data-filter="food">Kormlar</button>
+                        <button class="tab-btn" data-filter="toys">O'yinchoqlar</button>
+                        <button class="tab-btn" data-filter="furniture">Mebellar</button>
+                        <button class="tab-btn" data-filter="hygiene">Gigiyena</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Product Grid populated by main.js -->
+                <div class="products-grid" id="homeFeaturedGrid">
+                    <!-- JS renders product cards here -->
+                </div>
+
+                <div class="section-footer center">
+                    <a href="items.html" class="btn btn-primary btn-lg">
+                        <span>Katalogdagi barcha mahsulotlarni ko'rish</span>
+                        <i class="fa-solid fa-grid-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash Sale Promo Banner -->
+        <section class="promo-banner-section">
+            <div class="container">
+                <div class="promo-banner-box">
+                    <div class="promo-left">
+                        <span class="promo-tag"><i class="fa-solid fa-bolt"></i> Hafta taklifi</span>
+                        <h2>Barcha yumshoq mebel va tirnoqcharxlarga <span>30% GACHA</span> chegirma!</h2>
+                        <p>Do'stingizga shaxsiy qulay burchak sovg'a qiling. Aksiya tugashiga oz vaqt qoldi:</p>
+                        
+                        <div class="countdown-timer" id="promoCountdown">
+                            <div class="time-box">
+                                <span id="cd-days">02</span>
+                                <small>Kun</small>
+                            </div>
+                            <div class="time-sep">:</div>
+                            <div class="time-box">
+                                <span id="cd-hours">14</span>
+                                <small>Soat</small>
+                            </div>
+                            <div class="time-sep">:</div>
+                            <div class="time-box">
+                                <span id="cd-mins">45</span>
+                                <small>Daqiqa</small>
+                            </div>
+                            <div class="time-sep">:</div>
+                            <div class="time-box">
+                                <span id="cd-secs">30</span>
+                                <small>Soniya</small>
+                            </div>
+                        </div>
+
+                        <a href="items.html?category=furniture" class="btn btn-white btn-lg">
+                            <span>Chegirmadagi mebellar</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="promo-right">
+                        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=700&q=85" alt="Mushuk yumshoq yotoqda dam olmoqda">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose ZooLand Features -->
+        <section class="features-strip section-padding">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon icon-orange">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Rasmiy kafolat</h4>
+                            <p>Royal Canin, Purina, Trixie va Ferplast brendlarining rasmiy hamkori.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon icon-teal">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Tezkor kuryerlik</h4>
+                            <p>Buyurtmangizni Toshkent bo'ylab 45-90 daqiqada eshigingizgacha yetkazamiz.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon icon-green">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Bepul vet-maslahat</h4>
+                            <p>Ozuqa tanlashda tajribali veterinarlarimiz onlayn yordam berishadi.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon icon-yellow">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Oson qaytarish</h4>
+                            <p>O'lchami to'g'ri kelmagan kiyim yoki mebelni 14 kun ichida almashtiring.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="reviews-section section-padding bg-soft">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">Haqiqiy izohlar</span>
+                    <h2 class="section-title">Mijozlarimiz va ularning do'stlari fikri</h2>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Mushugim Simba uchun katta tirnoqcharxli mebel va Pro Plan kormini buyurtma qildim. 1 soatga ham qolmay yetkazib berishdi. Sifati zo'r, Simba uychasidan chiqmayapti!"</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Malika Karimova">
+                            <div>
+                                <h5>Malika Karimova</h5>
+                                <span>Britaniya mushugi egasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Oltin retriverimiz Reks uchun tish tozalaydigan arqon o'yinchoqlar va gipoallergen shampun oldik. Narxlari boshqa do'konlarga qaraganda ancha hamyonbop."</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Sardor Alimov">
+                            <div>
+                                <h5>Sardor Alimov</h5>
+                                <span>Oltin retriver egasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="review-text">"Veterinar maslahatchi kuchukchamizning yoshiga mos korm tanlab berdi. Qadoqlari yangi, muddati joyida. ZooLand jamoasiga katta rahmat!"</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Nilufar Rustamova">
+                            <div>
+                                <h5>Nilufar Rustamova</h5>
+                                <span>Shpits egasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pet Care Blog / Tips Section -->
+        <section class="blog-section section-padding">
+            <div class="container">
+                <div class="section-header flex-between">
+                    <div>
+                        <span class="section-tag">Foydali maqolalar</span>
+                        <h2 class="section-title">Veterinar maslahatlari</h2>
+                    </div>
+                    <a href="about.html#vet-consult" class="btn btn-outline">Savol berish <i class="fa-solid fa-stethoscope"></i></a>
+                </div>
+
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80" alt="Kuchukchani to'g'ri ovqatlantirish">
+                            <span class="blog-cat">Oziqlantirish</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> 10 Dekabr, 2026</span>
+                                <span><i class="fa-regular fa-clock"></i> 4 daqiqa</span>
+                            </div>
+                            <h3>Kuchukchani quruq kormga qanday qilib to'g'ri o'tkazish kerak?</h3>
+                            <p>Oshqozon-ichak tizimiga zarar yetkazmasdan 7 kunlik bosqichma-bosqich ratsion o'zgartirish jadvali.</p>
+                            <a href="about.html#vet-consult" class="read-more">Batafsil o'qish <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=600&q=80" alt="Mushuk tirnoqcharxi tanlash">
+                            <span class="blog-cat">Mebel va xulq</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> 5 Dekabr, 2026</span>
+                                <span><i class="fa-regular fa-clock"></i> 5 daqiqa</span>
+                            </div>
+                            <h3>Mushuk mebellarni tirnamasligi uchun ideal tirnoqcharx tanlash</h3>
+                            <p>Jut va sizal arqonlarning farqi hamda uycha balandligini mushuk bo'yiga qarab o'lchash sirlari.</p>
+                            <a href="about.html#vet-consult" class="read-more">Batafsil o'qish <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=600&q=80" alt="Uy hayvonlari gigiyenasi">
+                            <span class="blog-cat">Gigiyena</span>
+                        </div>
+                        <div class="blog-body">
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> 28 Noyabr, 2026</span>
+                                <span><i class="fa-regular fa-clock"></i> 3 daqiqa</span>
+                            </div>
+                            <h3>Qish mavsumida itlarning panja va junini parvarish qilish</h3>
+                            <p>Sovuq va tuzli yo'laklardan so'ng panjalarni himoya qiluvchi mum va namlantiruvchi shampunlar.</p>
+                            <a href="about.html#vet-consult" class="read-more">Batafsil o'qish <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-box">
+                    <div class="newsletter-text">
+                        <h3>Maxsus chegirmalar va yangiliklarga obuna bo'ling!</h3>
+                        <p>Har hafta yopiq aksiyalar va foydali maslahatlarni birinchilardan bo'lib oling.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Elektron pochtangizni kiriting..." required>
+                        <button type="submit" class="btn btn-primary">Obuna bo'lish</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="index.html" class="brand-logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-paw"></i></div>
+                    <div class="logo-text">
+                        <span class="brand-name">Zoo<span>Land</span></span>
+                        <span class="brand-tagline">Baxtli dumchalar do'koni</span>
+                    </div>
+                </a>
+                <p class="footer-about">
+                    2018-yildan beri uy hayvonlari uchun eng sara ozuqalar, xavfsiz o'yinchoqlar va qulay aksessuarlarni mehr bilan taqdim etib kelmoqdamiz.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Katalog</h4>
+                <ul>
+                    <li><a href="items.html?category=food">Korm va shirinliklar</a></li>
+                    <li><a href="items.html?category=toys">O'yinchoqlar</a></li>
+                    <li><a href="items.html?category=furniture">Mebel va yotoqlar</a></li>
+                    <li><a href="items.html?category=hygiene">Gigiyena vositalari</a></li>
+                    <li><a href="items.html?filter=sale">Chegirmadagi tovarlar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ma'lumotlar</h4>
+                <ul>
+                    <li><a href="about.html">Kompaniya haqida</a></li>
+                    <li><a href="about.html#branches">Do'kon filiallari</a></li>
+                    <li><a href="about.html#vet-consult">Veterinar xizmati</a></li>
+                    <li><a href="about.html#faq">Yetkazib berish va to'lov</a></li>
+                    <li><a href="about.html#contact">Aloqa markazi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Biz bilan bog'laning</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</li>
+                    <li><i class="fa-solid fa-phone"></i> +998 (71) 200-55-00</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@zooland.uz</li>
+                    <li><i class="fa-regular fa-clock"></i> Har kuni: 09:00 – 22:00</li>
+                </ul>
+                <div class="payment-methods">
+                    <span>Payme</span>
+                    <span>Click</span>
+                    <span>Uzum</span>
+                    <span>Humo / Uzcard</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-inner">
+                <p>&copy; 2026 ZooLand Zoo-Market. Barcha huquqlar himoyalangan.</p>
+                <div class="bottom-links">
+                    <a href="#">Maxfiylik siyosati</a>
+                    <a href="#">Ommaviy oferta</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Shopping Cart Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Xarid savatchasi">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Savatchangiz</h3>
+            <button class="close-drawer-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="free-shipping-bar" id="freeShippingBar">
+            <p id="shippingProgressText">Bepul yetkazib berish uchun yana <strong>300 000 so'm</strong>lik xarid qiling</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Cart items rendered dynamically -->
+        </div>
+
+        <div class="drawer-footer" id="cartDrawerFooter">
+            <div class="promo-code-box">
+                <input type="text" id="promoInput" placeholder="Promokod (masalan: ZOO15)">
+                <button type="button" id="applyPromoBtn" class="btn btn-secondary btn-sm">Qo'llash</button>
+            </div>
+            <div id="promoMessage" class="promo-msg"></div>
+
+            <div class="cart-summary-rows">
+                <div class="summary-row">
+                    <span>Mahsulotlar:</span>
+                    <span id="cartSubtotal">0 so'm</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Chegirma (ZOO15):</span>
+                    <span id="cartDiscount">-0 so'm</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Jami to'lov:</span>
+                    <span id="cartFinalTotal">0 so'm</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+                <span>Buyurtmani rasmiylashtirish</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Slide-over Wishlist Drawer -->
+    <aside class="cart-drawer" id="wishlistDrawer" aria-label="Sevimli mahsulotlar">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-heart text-danger"></i> Sevimli mahsulotlar</h3>
+            <button class="close-drawer-btn" id="closeWishlistBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Wishlist items rendered dynamically -->
+        </div>
+    </aside>
+
+    <!-- Quick View Product Modal -->
+    <div class="modal-backdrop" id="quickViewModal">
+        <div class="modal-box quick-view-box">
+            <button class="modal-close" id="closeQuickViewBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="quick-view-content" id="quickViewContent">
+                <!-- Populated dynamically by main.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-box checkout-box">
+            <button class="modal-close" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Buyurtmani rasmiylashtirish</h3>
+                <p>Ma'lumotlaringizni kiriting, operatorimiz 5 daqiqada bog'lanadi</p>
+            </div>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label for="custName">Ism va familiyangiz *</label>
+                    <input type="text" id="custName" required placeholder="Masalan: Azizbek Tursunov">
+                </div>
+                <div class="form-group">
+                    <label for="custPhone">Telefon raqamingiz *</label>
+                    <input type="tel" id="custPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="custAddress">Yetkazib berish manzili *</label>
+                    <input type="text" id="custAddress" required placeholder="Tuman, ko'cha, uy va xonadon raqami">
+                </div>
+                <div class="form-group">
+                    <label for="custPayment">To'lov turi</label>
+                    <select id="custPayment">
+                        <option value="cash">Naqd pul (kuryerga)</option>
+                        <option value="card">Click / Payme / Uzum orqali</option>
+                        <option value="terminal">Kuryer terminali orqali</option>
+                    </select>
+                </div>
+                <div class="checkout-total-banner">
+                    <span>To'lanadigan summa:</span>
+                    <strong id="modalCheckoutTotal">0 so'm</strong>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

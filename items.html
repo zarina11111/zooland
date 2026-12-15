@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZooLand Mahsulotlar Katalogi — Uy hayvonlari uchun sifatli kormlar, o'yinchoqlar, yumshoq mebellar va gigiyena vositalari.">
+    <title>Katalog — Barcha mahsulotlar | ZooLand</title>
+    
+    <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span><i class="fa-solid fa-truck-fast"></i> 300 000 so'mdan yuqori xaridlarga Toshkent bo'ylab BEPUL yetkazib berish!</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="tel:+998712005500"><i class="fa-solid fa-phone"></i> +998 (71) 200-55-00</a>
+                <span class="divider">|</span>
+                <a href="about.html#branches"><i class="fa-solid fa-location-dot"></i> Do'konlarimiz</a>
+                <span class="divider">|</span>
+                <span class="work-hours"><i class="fa-regular fa-clock"></i> 09:00 - 22:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header & Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-inner">
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Zoo<span>Land</span></span>
+                    <span class="brand-tagline">Baxtli dumchalar do'koni</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <form id="headerSearchForm" class="search-form">
+                    <select id="searchCategorySelect" aria-label="Kategoriya tanlash">
+                        <option value="all">Barchasi</option>
+                        <option value="food">Ozuqalar (Korm)</option>
+                        <option value="toys">O'yinchoqlar</option>
+                        <option value="furniture">Mebel va yotoqlar</option>
+                        <option value="hygiene">Gigiyena va parvarish</option>
+                    </select>
+                    <input type="text" id="headerSearchInput" placeholder="Mahsulot nomi yoki brendini yozing..." autocomplete="off">
+                    <button type="submit" class="search-btn" aria-label="Qidirish">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="action-btn wishlist-trigger" id="openWishlistBtn" title="Sevimlilar">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                    <span class="action-label">Sevimli</span>
+                </button>
+                
+                <button class="action-btn cart-trigger" id="openCartBtn" title="Savatcha">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                    <div class="cart-price-wrap">
+                        <span class="action-label">Savatcha</span>
+                        <span class="header-cart-total" id="headerCartTotal">0 so'm</span>
+                    </div>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="main-nav" id="mainNav">
+            <div class="container nav-inner">
+                <div class="catalog-dropdown">
+                    <button class="catalog-btn" id="catalogDropdownBtn">
+                        <i class="fa-solid fa-shapes"></i>
+                        <span>Mahsulotlar katalogi</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+                    <ul class="catalog-menu" id="catalogMenu">
+                        <li><a href="items.html?pet=dog"><i class="fa-solid fa-dog"></i> Itlar uchun mahsulotlar</a></li>
+                        <li><a href="items.html?pet=cat"><i class="fa-solid fa-cat"></i> Mushuklar uchun mahsulotlar</a></li>
+                        <li><a href="items.html?category=food"><i class="fa-solid fa-bowl-food"></i> Premium korm va shirinliklar</a></li>
+                        <li><a href="items.html?category=toys"><i class="fa-solid fa-baseball"></i> Interaktiv o'yinchoqlar</a></li>
+                        <li><a href="items.html?category=furniture"><i class="fa-solid fa-couch"></i> Yumshoq yotoq va tirnoqcharxlar</a></li>
+                        <li><a href="items.html?category=hygiene"><i class="fa-solid fa-pump-soap"></i> Gigiyena va shampunlar</a></li>
+                        <li><a href="items.html?pet=bird"><i class="fa-solid fa-dove"></i> Qushlar va kemiruvchilar</a></li>
+                    </ul>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="items.html" class="active">Barcha mahsulotlar</a></li>
+                    <li><a href="items.html?filter=sale" class="sale-link"><i class="fa-solid fa-fire"></i> Chegirmalar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="about.html#vet-consult">Veterinar maslahati</a></li>
+                    <li><a href="about.html#contact">Aloqa</a></li>
+                </ul>
+
+                <div class="nav-promo-tag">
+                    <span class="pulse-dot"></span>
+                    <span>Yangi mijozlarga <strong>ZOO15</strong> promokodi (-15%)</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header & Breadcrumbs -->
+    <section class="page-banner catalog-banner">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Bosh sahifa</a>
+                <span><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="current" id="breadcrumbCurrent">Mahsulotlar katalogi</span>
+            </nav>
+            <div class="page-banner-content">
+                <div>
+                    <h1 id="catalogPageTitle">Barcha mahsulotlar katalogi</h1>
+                    <p id="catalogPageSubtitle">Uy hayvonlaringiz salomatligi va quvonchi uchun sinovdan o'tgan eng yaxshi tovarlar</p>
+                </div>
+                <div class="quick-pet-pills" id="quickPetPills">
+                    <button class="pill-filter active" data-pet="all"><i class="fa-solid fa-paw"></i> Barchasi</button>
+                    <button class="pill-filter" data-pet="dog"><i class="fa-solid fa-dog"></i> Itlar</button>
+                    <button class="pill-filter" data-pet="cat"><i class="fa-solid fa-cat"></i> Mushuklar</button>
+                    <button class="pill-filter" data-pet="bird"><i class="fa-solid fa-dove"></i> Qushlar</button>
+                    <button class="pill-filter" data-pet="rodent"><i class="fa-solid fa-otter"></i> Kemiruvchilar</button>
+                    <button class="pill-filter" data-pet="fish"><i class="fa-solid fa-fish"></i> Baliqlar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Layout -->
+    <main class="catalog-main section-padding">
+        <div class="container">
+            <div class="catalog-layout">
+                
+                <!-- Mobile Filter Toggle Button -->
+                <div class="mobile-filter-bar">
+                    <button type="button" class="btn btn-secondary" id="openMobileFiltersBtn">
+                        <i class="fa-solid fa-sliders"></i> Filtrlarni ochish
+                    </button>
+                    <span class="mobile-result-count" id="mobileResultCount">0 ta mahsulot</span>
+                </div>
+
+                <!-- Left Sidebar Filters -->
+                <aside class="catalog-sidebar" id="catalogSidebar">
+                    <div class="sidebar-header">
+                        <h3><i class="fa-solid fa-filter"></i> Filtrlar</h3>
+                        <button type="button" class="reset-filters-btn" id="resetAllFiltersBtn">Tozalash</button>
+                        <button type="button" class="close-sidebar-btn" id="closeSidebarBtn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <!-- Filter Group 1: Product Category -->
+                    <div class="filter-widget">
+                        <h4 class="widget-title">Mahsulot bo'limi</h4>
+                        <div class="filter-options-list" id="categoryFilterList">
+                            <label class="custom-radio">
+                                <input type="radio" name="catFilter" value="all" checked>
+                                <span class="checkmark"></span>
+                                <span class="label-text">Barcha bo'limlar</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="catFilter" value="food">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Ozuqalar va kormlar</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="catFilter" value="toys">
+                                <span class="checkmark"></span>
+                                <span class="label-text">O'yinchoqlar</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="catFilter" value="furniture">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Mebel va yotoqlar</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="catFilter" value="hygiene">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Gigiyena va parvarish</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Group 2: Pet Type -->
+                    <div class="filter-widget">
+                        <h4 class="widget-title">Hayvon turi</h4>
+                        <div class="filter-options-list" id="petFilterList">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="petFilter" value="dog">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Itlar uchun</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="petFilter" value="cat">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Mushuklar uchun</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="petFilter" value="bird">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Qushlar uchun</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="petFilter" value="rodent">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Kemiruvchilar (Xomyak, quyon)</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="petFilter" value="fish">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Akvarium baliqlari</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Group 3: Price Range -->
+                    <div class="filter-widget">
+                        <h4 class="widget-title">Narx oralig'i (so'm)</h4>
+                        <div class="price-inputs-row">
+                            <div class="price-field">
+                                <span>Dan</span>
+                                <input type="number" id="minPriceInput" placeholder="0" min="0" step="10000">
+                            </div>
+                            <div class="price-field">
+                                <span>Gacha</span>
+                                <input type="number" id="maxPriceInput" placeholder="2 000 000" min="0" step="10000">
+                            </div>
+                        </div>
+                        <input type="range" id="priceRangeSlider" min="20000" max="1500000" step="10000" value="1500000" class="range-slider">
+                        <div class="range-labels">
+                            <span>20 000</span>
+                            <span id="sliderMaxLabel">1 500 000 so'm</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Group 4: Brands -->
+                    <div class="filter-widget">
+                        <h4 class="widget-title">Mashhur brendlar</h4>
+                        <div class="filter-options-list" id="brandFilterList">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Royal Canin">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Royal Canin</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Purina Pro Plan">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Purina Pro Plan</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Trixie">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Trixie</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Ferplast">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Ferplast</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Kong">
+                                <span class="boxmark"></span>
+                                <span class="label-text">KONG</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="brandFilter" value="Whiskas">
+                                <span class="boxmark"></span>
+                                <span class="label-text">Whiskas & Pedigree</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Group 5: Special Offers -->
+                    <div class="filter-widget">
+                        <h4 class="widget-title">Maxsus takliflar</h4>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="onlySaleCheckbox">
+                            <span class="boxmark"></span>
+                            <span class="label-text"><i class="fa-solid fa-fire text-orange"></i> Faqat chegirmadagilar</span>
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="inStockCheckbox" checked>
+                            <span class="boxmark"></span>
+                            <span class="label-text">Sotuvda mavjud</span>
+                        </label>
+                    </div>
+
+                    <!-- Sidebar Promo Mini Card -->
+                    <div class="sidebar-promo-card">
+                        <span class="mini-badge">Veterinar yordami</span>
+                        <h4>Ozuqa tanlashga qiynalyapsizmi?</h4>
+                        <p>Mutaxassisimiz uy hayvoningiz zoti va yoshiga mos ratsion tuzib beradi.</p>
+                        <a href="about.html#vet-consult" class="btn btn-white btn-sm btn-block">Bepul maslahat</a>
+                    </div>
+                </aside>
+
+                <!-- Right Content Area: Toolbar & Products Grid -->
+                <div class="catalog-content">
+                    <!-- Top Toolbar -->
+                    <div class="catalog-toolbar">
+                        <div class="toolbar-left">
+                            <span class="results-counter">Topildi: <strong id="totalProductsCount">0</strong> ta mahsulot</span>
+                            <div class="active-filter-tags" id="activeFilterTags">
+                                <!-- Active filter chips injected here -->
+                            </div>
+                        </div>
+
+                        <div class="toolbar-right">
+                            <div class="sort-box">
+                                <label for="sortSelect"><i class="fa-solid fa-arrow-down-wide-short"></i> Saralash:</label>
+                                <select id="sortSelect">
+                                    <option value="popular">Ommabopligi bo'yicha</option>
+                                    <option value="price-asc">Arzonidan qimmatiga</option>
+                                    <option value="price-desc">Qimmatidan arzoniga</option>
+                                    <option value="rating">Yuqori reyting</option>
+                                    <option value="discount">Katta chegirmalar</option>
+                                </select>
+                            </div>
+
+                            <div class="view-switcher">
+                                <button type="button" class="view-btn active" id="gridViewBtn" title="Katak ko'rinishi">
+                                    <i class="fa-solid fa-grip"></i>
+                                </button>
+                                <button type="button" class="view-btn" id="listViewBtn" title="Ro'yxat ko'rinishi">
+                                    <i class="fa-solid fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Within Catalog -->
+                    <div class="catalog-inline-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="catalogSearchInput" placeholder="Katalog ichidan tezkor qidirish (masalan: shampun, suyak, tirnoqcharx, yotoq)...">
+                        <button type="button" id="clearInlineSearchBtn" class="clear-search-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <!-- Products Container -->
+                    <div class="products-grid catalog-grid" id="catalogProductsGrid">
+                        <!-- Dynamically populated by main.js -->
+                    </div>
+
+                    <!-- Empty State (hidden by default) -->
+                    <div class="empty-catalog-state" id="emptyCatalogState" style="display: none;">
+                        <div class="empty-icon"><i class="fa-solid fa-paw"></i></div>
+                        <h3>Afsuski, hech narsa topilmadi</h3>
+                        <p>Filtrlarni biroz o'zgartirib ko'ring yoki barcha mahsulotlarni qayta yuklang.</p>
+                        <button type="button" class="btn btn-primary" id="emptyResetBtn">Barcha filtrlarni tozalash</button>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="pagination-wrapper" id="catalogPagination">
+                        <!-- Dynamically rendered pagination buttons -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Recently Viewed / Helpful Banner -->
+    <section class="catalog-help-strip">
+        <div class="container">
+            <div class="help-strip-box">
+                <div class="help-strip-info">
+                    <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <h3>Kerakli mahsulotni topa olmadingizmi?</h3>
+                        <p>Bizga qo'ng'iroq qiling yoki Telegram orqali yozing — omborimizdan maxsus buyurtma qilib beramiz!</p>
+                    </div>
+                </div>
+                <div class="help-strip-actions">
+                    <a href="tel:+998712005500" class="btn btn-primary"><i class="fa-solid fa-phone"></i> +998 (71) 200-55-00</a>
+                    <a href="about.html#contact" class="btn btn-outline">Xabar yozish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="index.html" class="brand-logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-paw"></i></div>
+                    <div class="logo-text">
+                        <span class="brand-name">Zoo<span>Land</span></span>
+                        <span class="brand-tagline">Baxtli dumchalar do'koni</span>
+                    </div>
+                </a>
+                <p class="footer-about">
+                    2018-yildan beri uy hayvonlari uchun eng sara ozuqalar, xavfsiz o'yinchoqlar va qulay aksessuarlarni mehr bilan taqdim etib kelmoqdamiz.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Katalog</h4>
+                <ul>
+                    <li><a href="items.html?category=food">Korm va shirinliklar</a></li>
+                    <li><a href="items.html?category=toys">O'yinchoqlar</a></li>
+                    <li><a href="items.html?category=furniture">Mebel va yotoqlar</a></li>
+                    <li><a href="items.html?category=hygiene">Gigiyena vositalari</a></li>
+                    <li><a href="items.html?filter=sale">Chegirmadagi tovarlar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ma'lumotlar</h4>
+                <ul>
+                    <li><a href="about.html">Kompaniya haqida</a></li>
+                    <li><a href="about.html#branches">Do'kon filiallari</a></li>
+                    <li><a href="about.html#vet-consult">Veterinar xizmati</a></li>
+                    <li><a href="about.html#faq">Yetkazib berish va to'lov</a></li>
+                    <li><a href="about.html#contact">Aloqa markazi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Biz bilan bog'laning</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</li>
+                    <li><i class="fa-solid fa-phone"></i> +998 (71) 200-55-00</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@zooland.uz</li>
+                    <li><i class="fa-regular fa-clock"></i> Har kuni: 09:00 – 22:00</li>
+                </ul>
+                <div class="payment-methods">
+                    <span>Payme</span>
+                    <span>Click</span>
+                    <span>Uzum</span>
+                    <span>Humo / Uzcard</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-inner">
+                <p>&copy; 2026 ZooLand Zoo-Market. Barcha huquqlar himoyalangan.</p>
+                <div class="bottom-links">
+                    <a href="#">Maxfiylik siyosati</a>
+                    <a href="#">Ommaviy oferta</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-over Shopping Cart Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Xarid savatchasi">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Savatchangiz</h3>
+            <button class="close-drawer-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="free-shipping-bar" id="freeShippingBar">
+            <p id="shippingProgressText">Bepul yetkazib berish uchun yana <strong>300 000 so'm</strong>lik xarid qiling</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Cart items rendered dynamically -->
+        </div>
+
+        <div class="drawer-footer" id="cartDrawerFooter">
+            <div class="promo-code-box">
+                <input type="text" id="promoInput" placeholder="Promokod (masalan: ZOO15)">
+                <button type="button" id="applyPromoBtn" class="btn btn-secondary btn-sm">Qo'llash</button>
+            </div>
+            <div id="promoMessage" class="promo-msg"></div>
+
+            <div class="cart-summary-rows">
+                <div class="summary-row">
+                    <span>Mahsulotlar:</span>
+                    <span id="cartSubtotal">0 so'm</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Chegirma (ZOO15):</span>
+                    <span id="cartDiscount">-0 so'm</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Jami to'lov:</span>
+                    <span id="cartFinalTotal">0 so'm</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">
+                <span>Buyurtmani rasmiylashtirish</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Slide-over Wishlist Drawer -->
+    <aside class="cart-drawer" id="wishlistDrawer" aria-label="Sevimli mahsulotlar">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-heart text-danger"></i> Sevimli mahsulotlar</h3>
+            <button class="close-drawer-btn" id="closeWishlistBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Wishlist items rendered dynamically -->
+        </div>
+    </aside>
+
+    <!-- Quick View Product Modal -->
+    <div class="modal-backdrop" id="quickViewModal">
+        <div class="modal-box quick-view-box">
+            <button class="modal-close" id="closeQuickViewBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="quick-view-content" id="quickViewContent">
+                <!-- Populated dynamically by main.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-box checkout-box">
+            <button class="modal-close" id="closeCheckoutBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Buyurtmani rasmiylashtirish</h3>
+                <p>Ma'lumotlaringizni kiriting, operatorimiz 5 daqiqada bog'lanadi</p>
+            </div>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label for="custName">Ism va familiyangiz *</label>
+                    <input type="text" id="custName" required placeholder="Masalan: Azizbek Tursunov">
+                </div>
+                <div class="form-group">
+                    <label for="custPhone">Telefon raqamingiz *</label>
+                    <input type="tel" id="custPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="custAddress">Yetkazib berish manzili *</label>
+                    <input type="text" id="custAddress" required placeholder="Tuman, ko'cha, uy va xonadon raqami">
+                </div>
+                <div class="form-group">
+                    <label for="custPayment">To'lov turi</label>
+                    <select id="custPayment">
+                        <option value="cash">Naqd pul (kuryerga)</option>
+                        <option value="card">Click / Payme / Uzum orqali</option>
+                        <option value="terminal">Kuryer terminali orqali</option>
+                    </select>
+                </div>
+                <div class="checkout-total-banner">
+                    <span>To'lanadigan summa:</span>
+                    <strong id="modalCheckoutTotal">0 so'm</strong>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
